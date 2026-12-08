@@ -213,6 +213,12 @@ export default function ProjectModal({ project, onClose }: Props) {
               </div>
             )}
 
+            {project.website && (
+              <a href={project.website} target="_blank" rel="noreferrer" className="btn-ghost" style={{ alignSelf: 'flex-start' }}>
+                {project.websiteLabel ?? 'Project site'} ↗
+              </a>
+            )}
+
             {/* GitHub link */}
             {project.github && (
               <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost" style={{ alignSelf: 'flex-start' }}>

@@ -11,9 +11,9 @@ export default function Blog() {
   return (
     <section id="news" className="section-pad" style={{ borderBottom: '1px solid var(--border)' }}>
       <div className="max-w-6xl mx-auto px-6">
-        <p className="label">News</p>
+        <p className="label">Recent Updates</p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-          <h2 className="heading" style={{ marginBottom: 0 }}>News</h2>
+          <h2 className="heading" style={{ marginBottom: 0 }}>What's New</h2>
 
           {allTags.length > 0 && (
             <div className="blog-filters">

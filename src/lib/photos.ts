@@ -33,6 +33,8 @@ export interface Photo {
   caption?: string;
   /** true when src is a video clip rather than a still. */
   video?: boolean;
+  /** Filename without extension, e.g. "proj1" or "01-beach-test". */
+  name?: string;
 }
 
 const files = import.meta.glob(
@@ -62,6 +64,7 @@ export function folderPhotos(folder: string): Photo[] {
         src: files[path],
         caption: captionFrom(name),
         video: /\.mp4$/i.test(name),
+        name: name.replace(/\.[^.]+$/, ''),
       };
     });
 }

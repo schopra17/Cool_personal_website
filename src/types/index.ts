@@ -19,6 +19,9 @@ export interface Project {
   keyTakeaways: string[];
   goals: string[];
   github?: string;
+  /** Project's own site, shown as a link in the modal and the hero panel. */
+  website?: string;
+  websiteLabel?: string;
 }
 
 export interface Publication {

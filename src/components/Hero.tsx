@@ -4,10 +4,43 @@ import { navigate, scrollToSection } from '../lib/useHashRoute';
 import PhotoSlideshow from './PhotoSlideshow';
 import Media from './Media';
 import { heroSlideshow } from '../data/portfolioData';
+import { folderPhotos } from '../lib/photos';
 
 /* The reference desktop had a now-playing panel and a system monitor. Same
    furniture, repurposed: the side column carries the latest post and whatever
    is actually on the bench, both read from real data rather than hardcoded. */
+
+/* Featured projects window above the home window: one tile per line of
+   work, each opening its project. A tile shows, in order of preference:
+     1. src/assets/photos/featured/<project id>.mp4 (or .jpg/.png), a clip cut
+        just for this strip, so a project can feature a different shot than
+        its card;
+     2. the first .mp4 in the project's own folder;
+     3. the project's first still.
+   Projects with nothing to show are skipped, so adding photos is enough to
+   make a tile appear. */
+const REEL: { id: string; label: string }[] = [
+  { id: 'proj1',  label: 'Robots in deformable ground' },
+  { id: 'proj2',  label: 'Jamming feet' },
+  { id: 'proj4',  label: 'Flapping wing robots' },
+  { id: 'proj5',  label: 'Embedded sensing' },
+  { id: 'proj11', label: 'Pupper' },
+  { id: 'proj13', label: "Maker's Pet" },
+  { id: 'proj12', label: 'Robot arm' },
+  { id: 'proj8',  label: 'Dexcom' },
+];
+
+const isClip = (src: string) => /\.mp4($|\?)/i.test(src);
+const featured = folderPhotos('featured');
+
+const reel = REEL.flatMap(r => {
+  const p = projects.find(x => x.id === r.id);
+  if (!p) return [];
+  const override = featured.find(f => f.name === r.id);
+  const photos = p.photos ?? [];
+  const item = override ?? photos.find(ph => isClip(ph.src)) ?? photos[0];
+  return item ? [{ ...r, title: p.title, item }] : [];
+});
 
 export default function Hero() {
   const scroll = (id: string) => scrollToSection(id);
@@ -21,6 +54,32 @@ export default function Hero() {
       <div className="hero-bg-glow" aria-hidden="true" />
 
       <div className="max-w-6xl mx-auto px-6 pt-28 pb-16" style={{ position: 'relative', zIndex: 1, width: '100%' }}>
+        {reel.length > 0 && (
+          <div className="win hero-featured">
+            <div className="win-bar">
+              <div className="win-dots" aria-hidden="true">
+                <span className="win-dot" />
+                <span className="win-dot" />
+              </div>
+              <span className="win-title">~/shivam $ featured projects</span>
+            </div>
+            <ul className="win-body hero-reel" aria-label="Featured projects" style={{ ['--reel-n' as string]: reel.length }}>
+              {reel.map(r => (
+                <li key={r.id}>
+                  <button
+                    className="hero-reel-tile"
+                    onClick={() => navigate('/project/' + r.id)}
+                    aria-label={`Open project: ${r.title}`}
+                  >
+                    <Media item={r.item} alt="" eager className={isClip(r.item.src) ? 'is-clip' : 'is-still'} />
+                    <span className="hero-reel-label font-mono">{r.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="hero-desk">
 
           {/* ── Main window ── */}
@@ -39,7 +98,7 @@ export default function Hero() {
                   <div className="hero-eyebrow">
                     <span className="hero-dot" aria-hidden="true" />
                     <span className="hero-eyebrow-lines">
-                      <span>Hardware Engineer at Dexcom</span>
+                      <span>Staff Engineer at Dexcom</span>
                       <span>PhD Robotics, UC San Diego</span>
                     </span>
                   </div>
@@ -121,7 +180,7 @@ export default function Hero() {
                     <span className="win-dot" />
                     <span className="win-dot" />
                   </div>
-                  <span className="win-title">news</span>
+                  <span className="win-title">recent updates</span>
                 </div>
                 <div className="win-body">
                   <p className="bench-title">
@@ -158,6 +217,11 @@ export default function Hero() {
                       <div>
                         <p className="bench-headline bench-headline-sm">{p.title}</p>
                         <p className="bench-desc">{p.description}</p>
+                        {p.website && (
+                          <a className="bench-link font-mono" href={p.website} target="_blank" rel="noreferrer">
+                            {p.websiteLabel ?? 'Project site'} ↗
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))}

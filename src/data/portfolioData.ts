@@ -3,7 +3,7 @@ import { folderPhotos } from '../lib/photos';
 
 export const personalInfo = {
   name: "Shivam Chopra",
-  title: "Senior Medical Device Engineer | Robotics PhD",
+  title: "Staff Engineer | Robotics PhD",
   tagline: "Building hardware that senses, moves, and makes this world a better place for the people.",
   photo: "/shivam.jpg",
   photo2: "",
@@ -77,15 +77,28 @@ export const education: Education[] = [
 
 // Straight from the CV. The two Dexcom rows are the two roles held there, so
 // the progression reads on the page instead of collapsing into one block.
+// exp0 is the September 2026 promotion to Staff Engineer (from Shivam, not
+// yet on the CV). It has no bullets of its own yet; exp1 keeps the work done
+// in the same subsystem lead role before the promotion.
 export const experience: Experience[] = [
+  {
+    id: "exp0",
+    title: "Staff Engineer, Subsystem Technical Lead, Future Wearable Platform (Advanced Technology)",
+    company: "Dexcom",
+    location: "Boston, MA",
+    startDate: "September 2026",
+    endDate: "Present",
+    summary: "Promoted to Staff Engineer, continuing as technical lead for the sensor connect subsystem of a new wearable electronics architecture.",
+    responsibilities: [],
+  },
   {
     id: "exp1",
     title: "Subsystem Technical Lead, Future Wearable Platform (Advanced Technology)",
     company: "Dexcom",
     location: "Boston, MA",
     startDate: "May 2025",
-    endDate: "Present",
-    summary: "Leading the sensor connect subsystem for a new wearable electronics architecture, from process design through build readiness and validation.",
+    endDate: "September 2026",
+    summary: "Led the sensor connect subsystem for a new wearable electronics architecture, from process design through build readiness and validation.",
     responsibilities: [
       "Own system-level development of a critical electromechanical sensor connect subsystem for a new wearable electronics architecture, spanning process design, build execution, validation strategy, and cross-functional integration.",
       "Delivered roughly 2,000 subsystem assemblies enabling system integration and validation campaigns by establishing end to end build readiness including fixtures, work instructions, inspection criteria, and technician training.",
@@ -158,20 +171,28 @@ export const experience: Experience[] = [
 // only additions: they come from the current projects rather than the CV.
 export const skills: Skill[] = [
   {
+    category: "Robotics Systems & Control",
+    items: ["ROS / ROS2", "Forward & Inverse Kinematics", "Locomotion Control", "Closed-Loop Actuator Control", "PID Control", "Teleoperation", "Imitation Learning", "Sim-to-Real (MuJoCo)", "Physical AI"],
+  },
+  {
+    category: "Robot Mechanisms & Bio-Inspired Design",
+    items: ["Robotic Mechanism & Kinematic Design", "Underactuated Mechanisms", "Soft Robotics", "Compliant / Adaptive Mechanisms", "Granular Jamming", "Locomotion in Granular Media", "Bio-Inspired Design", "Legged Robots", "Micro-Robotics & Flapping Wings"],
+  },
+  {
+    category: "Actuation & Sensing",
+    items: ["Piezoelectric Actuation", "Phase-Change Actuation", "Actuator & Sensor Integration", "Embedded Strain Sensing", "Force Sensing", "Haptics", "Constrained-Volume Assemblies"],
+  },
+  {
     category: "Mechanical Design & Architecture",
     items: ["System-Level Mechanical Architecture", "Tolerance Analysis", "Load Paths", "Material Selection", "GD&T (ASME Y14.5)", "DFM / DFA"],
   },
   {
     category: "Verification, Reliability & Debug",
-    items: ["Mechanical Validation", "Life Testing", "Wear Characterization", "Custom Test Platforms", "Root Cause Analysis", "Risk-Based Test Strategy"],
-  },
-  {
-    category: "Robotics & Automation",
-    items: ["Robotic Mechanism & Kinematic Design", "Actuator & Sensor Integration", "Compliant / Adaptive Mechanisms", "Constrained-Volume Assemblies", "Automated Test Platforms", "Haptics", "Soft Robotics", "ROS / ROS2", "Physical AI"],
+    items: ["Mechanical Validation", "Life Testing", "Wear Characterization", "Custom Test Platforms", "Automated Test Rigs", "Root Cause Analysis", "Risk-Based Test Strategy"],
   },
   {
     category: "CAD, Analysis & Engineering Tools",
-    items: ["SolidWorks", "Onshape", "PDM Best Practices", "FEA-Informed Sizing (Ansys)", "DOE & Variability Analysis (JMP)"],
+    items: ["SolidWorks", "Onshape", "PDM Best Practices", "FEA-Informed Sizing (Ansys)", "Multi-Physics Simulation", "DOE & Variability Analysis (JMP)"],
   },
   {
     category: "Machine Vision & Imaging",
@@ -476,8 +497,8 @@ const projectList: Project[] = [
     title: "Pupper v3: Boston Robot Hackers Club",
     category: "Current Projects",
     status: "in-progress",
-    description: "Modifying the Stanford Pupper v3 quadruped with a 5-person hobby team to learn physical-AI skills and build an outreach platform for high schoolers.",
-    fullDescription: "Making modifications to the Stanford Pupper v3 quadruped. The goal is to learn physical-AI skills and deploy them on Pupper so it can be used as an outreach and learning project for high schoolers. The team (5 people, part of the Boston Robot Hackers Club) meets weekly to update and upgrade the robot, building on the open-source repo from the Stanford team (github.com/Nate711/pupperv3-monorepo).",
+    description: "Modifying the Stanford Pupper v3 quadruped with a 5 person team from the Boston Robot Hackers group to learn physical-AI skills and build an outreach platform for high schoolers.",
+    fullDescription: "Making modifications to the Stanford Pupper v3 quadruped. The goal is to learn physical-AI skills and deploy them on Pupper so it can be used as an outreach and learning project for high schoolers. The 5 person team from the Boston Robot Hackers group meets weekly to update and upgrade the robot, building on the open-source repo from the Stanford team (github.com/Nate711/pupperv3-monorepo).",
     objectives: [
       "Learn and apply physical-AI / VLA / sim-to-real skills on a real quadruped platform.",
       "Get Pupper running in simulation (MuJoCo) and on real hardware.",
@@ -498,6 +519,8 @@ const projectList: Project[] = [
     ],
     skills: ["ROS2", "Physical AI", "VLA", "Sim-to-Real (MuJoCo)"],
     images: [],
+    website: "https://pupperv3.netlify.app",
+    websiteLabel: "Pupper site",
   },
   {
     id: "proj12",
@@ -524,6 +547,34 @@ const projectList: Project[] = [
     ],
     skills: ["Teleoperation", "Imitation Learning", "Jetson Orin Nano"],
     images: [],
+  },
+  {
+    id: "proj13",
+    title: "Build-A-ROSBot: Maker's Pet",
+    category: "Current Projects",
+    status: "in-progress",
+    description: "A Boston Robot Hackers program where participants build a small ROS 2 robot from the Maker's Pet kit over a series of hands-on sessions.",
+    fullDescription: "Build-A-ROSBot is a Boston Robot Hackers program built around the Maker's Pet kit, the least expensive robot the club could find that runs ROS 2. Participants assemble the robot, a 120mm self-driving build pack with LIDAR, and learn ROS 2 Jazzy through mini-projects that create interesting behaviors in the physical world. Sessions run both in person and over Zoom.",
+    objectives: [
+      "Assemble a LIDAR-equipped Maker's Pet robot from the kit.",
+      "Learn the basics of ROS 2 Jazzy on a low-cost physical platform.",
+      "Build behaviors through short, hands-on mini-projects.",
+    ],
+    goals: [
+      "Assemble a LIDAR-equipped Maker's Pet robot from the kit.",
+      "Learn the basics of ROS 2 Jazzy on a low-cost physical platform.",
+      "Build behaviors through short, hands-on mini-projects.",
+    ],
+    results: [
+      "Sessions so far: kick-off, ROS 2 troubleshooting, and assembling the Maker's Pet.",
+    ],
+    keyTakeaways: [
+      "Project is ongoing; more detail will be added as it grows.",
+    ],
+    skills: ["ROS 2 Jazzy", "LIDAR", "Robot Assembly"],
+    images: [],
+    website: "https://bostonrobothackers.com/rosbot.html",
+    websiteLabel: "Program page",
   },
 ];
 

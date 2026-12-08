@@ -3,7 +3,7 @@
 Reference for future sessions. Read this before exploring the repo; it should
 answer most questions without a file sweep.
 
-Personal portfolio for **Shivam Chopra** (Senior Medical Device Engineer at
+Personal portfolio for **Shivam Chopra** (Staff Engineer at
 Dexcom, Robotics PhD from UC San Diego). Forked from Siddhi More's portfolio
 template and rebuilt around Shivam's content, originally migrated from
 https://www.shivamchopra.net (a Google Site).
@@ -114,7 +114,7 @@ leftover, still present.
 ## Page structure
 
 `src/App.tsx` renders, in order: Hero, About, Experience, Projects, Skills,
-Blog (News), Education, Publications, Contact.
+Blog (News, shown as "Recent Updates / What's New"), Education, Publications, Contact.
 
 `src/components/Gallery.tsx` exists but is **not rendered**: its "projects"
 tab only repeated photos already shown in Projects and its "general" tab was
@@ -180,6 +180,24 @@ worthless. The hero panel and gallery tiles still use `cover`.
 
 Card colour is per CATEGORY (`GROUP_HUES` indexed by group), not per card, so
 every card in a group shares a hue and matches its banded header swatch.
+
+Above the home window sits a **featured projects** window (`REEL` in
+`Hero.tsx`): one tile per line of work, each opening its project dialog. A
+tile shows `src/assets/photos/featured/<project id>.mp4` if present, else the
+first `.mp4` in the project's folder, else its first still; projects with no
+media are skipped. `featured/proj1.mp4` is a 5s crop of the YouTube video
+(the robot on the beach and in hand), since the top-down digging clip is hard
+to read at tile size.
+
+## Updating content from markdown
+
+`/site-update` (`.claude/skills/site-update/SKILL.md`) applies every `.md` in
+`updates/inbox/` to the site data, verifies in the preview, and moves applied
+files to `updates/applied/`. `updates/TEMPLATE.md` is the format. It never
+commits on its own. `updates/` is not part of the build.
+
+A project may set `website` plus `websiteLabel`; it shows as a button in the
+modal and as a link under that project in the hero's current-projects panel.
 
 A project may set `video` (any YouTube URL or bare id) plus `videoCaption`;
 `VideoEmbed.tsx` renders a 16:9 youtube-nocookie iframe at the top of the modal.
